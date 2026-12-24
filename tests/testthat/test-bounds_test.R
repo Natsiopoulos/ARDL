@@ -258,3 +258,20 @@ test_that("case %in% c(2, 4) causes expected error", {
     expect_error(bounds_t_test(ardl_model, case = 2),
                  "The t-bounds test applies only when 'case' is either 1, 3 or 5")
 })
+
+test_that("case 4 or 5 needs both a constant and a trend", {
+    no_const <- ardl(w ~ Prod + UR + Wedge + Union - 1 | D7475 + D7579,
+                     data = PSS2001, start = c(1972, 01),
+                     order=c(5,4,5,1,6))
+    no_const_trend <- ardl(w ~ Prod + UR + Wedge + Union + trend(w) - 1 | D7475 + D7579,
+                           data = PSS2001, start = c(1972, 01),
+                           order=c(5,4,5,1,6))
+    for (cs in 4:5) {
+        expect_error(bounds_f_test(no_const, case = cs),
+                     "doesn't include one or both of them")
+        expect_error(bounds_f_test(no_const_trend, case = cs),
+                     "doesn't include one or both of them")
+    }
+    expect_error(bounds_t_test(no_const, case = 5),
+                 "doesn't include one or both of them")
+})

@@ -261,7 +261,7 @@ parse_case <- function(parsed_formula, case) {
         stop("Trying to impose case ", ifelse(case == 2,
             paste0(case, " (restricted constant, no linear trend)"),
             paste0(case, " (unrestricted constant, no linear trend)")), " but the underlying ARDL model either doesn't include a constant or includes a trend", call. = FALSE)
-    } else if ((case %in% c(4,5)) & (!any(c("-1", "trend", "time(") %in% w_check))) {
+    } else if ((case %in% c(4,5)) & (("-1" %in% w_check) | !any(c("trend", "time(") %in% w_check))) {
         stop("Trying to impose case ", ifelse(case == 4,
             paste0(case, " (unrestricted constant, restricted linear trend)"),
             paste0(case, " (unrestricted constant, unrestricted linear trend)")), " but the underlying ARDL model doesn't include one or both of them", call. = FALSE)
